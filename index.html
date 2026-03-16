@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Nihed 💙</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Georgia', serif;
+background:linear-gradient(135deg,#0b3d91,#ffffff);
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter: blur(10px);
+padding:40px;
+border-radius:20px;
+width:80%;
+max-width:700px;
+box-shadow:0 0 30px rgba(255,255,255,0.3);
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+color:#ffffff;
+}
+
+.subtitle{
+font-size:20px;
+margin-bottom:20px;
+color:#e6f0ff;
+}
+
+.message{
+font-size:18px;
+line-height:1.6;
+min-height:200px;
+}
+
+/* Candle */
+
+.cake{
+margin-top:30px;
+}
+
+.candle{
+width:12px;
+height:40px;
+background:white;
+margin:auto;
+border-radius:3px;
+position:relative;
+}
+
+.flame{
+width:12px;
+height:18px;
+background:gold;
+border-radius:50%;
+position:absolute;
+top:-18px;
+left:0;
+animation:flicker 0.2s infinite alternate;
+box-shadow:0 0 15px orange;
+}
+
+@keyframes flicker{
+0%{transform:scale(1);}
+100%{transform:scale(1.2);}
+}
+
+/* Floating petals */
+
+.petal{
+position:absolute;
+top:-20px;
+color:#ffffff;
+font-size:20px;
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+border-radius:20px;
+background:white;
+color:#0b3d91;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e6f0ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Joyeux Anniversaire Nihed 💙</h1>
+
+<div class="subtitle">
+(9orata 3ayni)
+</div>
+
+<div class="message" id="text"></div>
+
+<div class="cake">
+<div class="candle">
+<div class="flame"></div>
+</div>
+</div>
+
+<button onclick="startMessage()">Lire le message ✨</button>
+
+</div>
+
+<script>
+
+const message = `
+Nihed,
+
+Depuis que tu es entrée dans ma vie,
+tout semble plus beau.
+
+Tu es comme une fleur délicate,
+un cadeau précieux que la vie m’a offert.
+
+Je suis tellement reconnaissant
+que tu sois à mes côtés
+dans chaque étape et chaque détail de ma vie.
+
+Des projets scientifiques que nous avons faits ensemble,
+jusqu’à ce moment courageux
+où je t’ai avoué mes sentiments…
+
+Chaque souvenir avec toi
+est un trésor que je garderai toujours.
+
+Je veux continuer à avancer dans la vie
+avec toi à mes côtés,
+me motivant,
+et je serai toujours là pour toi aussi.
+
+Je ne suis peut-être pas parfait,
+mais tu es très importante pour moi.
+Et j’espère que je compte aussi pour toi.
+
+Aujourd’hui,
+je veux simplement te dire :
+
+Joyeux anniversaire Nihed 🎂
+
+Je te souhaite tout le bonheur du monde
+et beaucoup de succès pour ton Bac
+à la fin de l’année.
+
+Avec affection,
+
+Ahmed
+`;
+
+let i=0;
+
+function startMessage(){
+const speed=35;
+const textElement=document.getElementById("text");
+
+function type(){
+if(i < message.length){
+textElement.innerHTML += message.charAt(i);
+i++;
+setTimeout(type,speed);
+}
+}
+
+type();
+}
+
+/* Petals */
+
+function createPetal(){
+const petal=document.createElement("div");
+petal.classList.add("petal");
+petal.innerHTML="❀";
+
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>petal.remove(),10000);
+}
+
+setInterval(createPetal,500);
+
+</script>
+
+</body>
+</html>
